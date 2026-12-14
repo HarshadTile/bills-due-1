@@ -1,0 +1,74 @@
+@Library('jenkins-shared-dev') _
+ 
+def GCP_PROJECT     = 'invoicetopayment-dev-502021'
+def IMAGE_NAME      = 'invoicetopayment-frontend'
+def REGISTRY_NAME = 'invoicetopayment-frontend'
+def SERVICE_NAME    = 'mgcpinvoicetopaymentdevrun01'
+def REGISTRY_FULL   = 'asia-south1-docker.pkg.dev/invoicetopayment-dev-502021/invoicetopayment-frontend'
+def REGION          = 'asia-south1'
+def PORT            = 8080
+def SERVICE_ACCOUNT = 'jenkins@invoicetopayment-dev-502021.iam.gserviceaccount.com'
+def VPC_CONNECTOR   = 'projects/host-project-dev-env-mum/locations/asia-south1/connectors/serverless-vpc-connector'
+ 
+pipeline {
+
+    agent none
+
+    options { disableConcurrentBuilds() }
+ 
+    stages {
+
+        stage('Provision Agent') {
+
+            steps {
+
+                script {
+
+                    PodCreator(containers: [docker: true]) {
+
+                        GitCheckout()
+
+                        BuildDockerImage(imageName: IMAGE_NAME)
+ 
+                        LoginGcp(
+
+                            project      : 'invoicetopayment-dev-502021',
+
+                            registry: REGISTRY_FULL)
+ 
+                        PushDockerImage(
+
+                            registryName: REGISTRY_NAME, imageName: IMAGE_NAME)
+ 
+                        DeployCloudRunImage(
+
+                            service: SERVICE_NAME,
+
+                            registryName: REGISTRY_NAME,
+
+                            imageName: IMAGE_NAME,
+
+                            region: REGION,
+
+                            port: PORT,
+
+                            serviceAccount: SERVICE_ACCOUNT,
+
+                            vpcConnector: VPC_CONNECTOR,
+
+                            allowUnauthenticated: false
+
+                        )
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    }
+
+}
+ 

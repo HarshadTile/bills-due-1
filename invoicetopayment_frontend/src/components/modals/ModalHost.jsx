@@ -1,0 +1,26 @@
+import { useSelector } from 'react-redux';
+import InvoiceDetailModal from './InvoiceDetailModal.jsx';
+import SupplierInvoiceDetailModal from './SupplierInvoiceDetailModal.jsx';
+import InvoiceStageModal from './InvoiceStageModal.jsx';
+import VendorCodePreviewModal from './VendorCodePreviewModal.jsx';
+import RaiseTicketModal from './RaiseTicketModal.jsx';
+import ExportModal from './ExportModal.jsx';
+import ConfirmModal from './ConfirmModal.jsx';
+
+const REGISTRY = {
+  invoiceDetail: InvoiceDetailModal,
+  supplierInvoiceDetail: SupplierInvoiceDetailModal,
+  invoiceStage: InvoiceStageModal,
+  vendorCodePreview: VendorCodePreviewModal,
+  raiseTicket: RaiseTicketModal,
+  export: ExportModal,
+  confirm: ConfirmModal,
+};
+
+export default function ModalHost() {
+  const modal = useSelector((s) => s.ui.modal);
+  if (!modal) return null;
+  const Comp = REGISTRY[modal.kind];
+  if (!Comp) return null;
+  return <Comp ctx={modal.ctx} />;
+}

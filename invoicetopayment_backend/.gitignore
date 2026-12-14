@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+*.pyc
+ci.env
+.pytest_cache/
+data/app.db
+data/.invoice-cache/
+data/~$*
+data/local-supplier-mobiles.xlsx
+backups/
+ 
+# Real invoice extracts: local only, never committed
+data/tbl_dw_inv_paymt_SRM.xlsx
+data/tbl_dw_inv_paymt_PO_PORTAL.csv
+data/tbl_dw_inv_paymt_PO_PORTAL.xlsx
+data/gcp_invoice_data.xlsx
+ 
+# Settings per environment (.env.dev, .env.uat, .env.prod) hold passwords: never committed.
+# Only the templates without secrets are: .env.example, .env.dev.example, .env.uat.example, .env.prod.example.
+.env.*
+!.env.example
+!.env.*.example
